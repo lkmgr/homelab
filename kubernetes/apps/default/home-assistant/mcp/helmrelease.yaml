@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: ghcr.io/homeassistant-ai/ha-mcp
-              tag: 9.2.0@sha256:9de5bf6c4216142fdffe862900abe72dac8dfe9621dd0b2b050d132372b676ba
+              tag: 9.4.0@sha256:c06b7797a4d2901de84b70a4fca73d8ae585346e2c90b825749108a13a730291
             command: ["ha-mcp-web"]
             env:
               TZ: Europe/Berlin
