@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/maxgramser/homeassistant_espscreen
-              tag: 0.4.117@sha256:1dbaa28f5784e493abb6ac5628decf0ff4bfa7dc7980c82673d327326be46862
+              tag: 0.4.123@sha256:3cf6c3357382658e828bec6ec7dade21fe1af12210a85947ead2d2a30c5de4d3
             env:
               TZ: Europe/Berlin
               SCREEN_DEV: "1"
