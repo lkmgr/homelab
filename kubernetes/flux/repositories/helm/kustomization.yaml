@@ -8,7 +8,6 @@ resources:
   - ./bitnami.yaml
   - ./external-dns.yaml
   - ./intel.yaml
-  - ./k8s-gateway.yaml
   - ./longhorn.yaml
   - ./node-feature-discovery.yaml
   - ./openebs.yaml

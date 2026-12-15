@@ -7,24 +7,42 @@ metadata:
   namespace: networking
 spec:
   interval: 1h
-  chart:
-    spec:
-      chart: k8s-gateway
-      version: 3.7.4
-      sourceRef:
-        kind: HelmRepository
-        name: k8s-gateway
-        namespace: flux-system
+  chartRef:
+    kind: OCIRepository
+    name: k8s-gateway
   values:
     fullnameOverride: k8s-gateway
-    domain: "${SECRET_DOMAIN}"
-    watchedResources: ["HTTPRoute"]
-    ttl: 1
-    fallthrough:
-      enabled: false
+    serviceType: LoadBalancer
     service:
-      type: LoadBalancer
       port: 53
       annotations:
         lbipam.cilium.io/ips: "192.168.4.249"
       externalTrafficPolicy: Local
+    image:
+      repository: codeberg.org/k8s-gateway/k8s_gateway
+      tag: 1.12.0@sha256:e2c17003893183fed4b8e77767ca23f7088284104d1118e6529dc8e664268a1f
+    servers:
+      - zones:
+          - zone: "${SECRET_DOMAIN}"
+        port: 1053
+        servicePort: 53
+        plugins:
+          - name: log
+          - name: errors
+          - name: health
+            configBlock: |-
+              lameduck 5s
+          - name: ready
+          - name: k8s_gateway
+            parameters: "${SECRET_DOMAIN}"
+            configBlock: |-
+              apex k8s-gateway.networking
+              ttl 1
+              resources HTTPRoute
+          - name: prometheus
+            parameters: 0.0.0.0:9153
+          - name: forward
+            parameters: . /etc/resolv.conf
+          - name: loop
+          - name: reload
+          - name: loadbalance
