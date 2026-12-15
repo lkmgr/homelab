@@ -19,7 +19,7 @@ spec:
           app:
             image:
               repository: docker.io/libretranslate/libretranslate
-              tag: v1.9.6@sha256:1de2d7056bb8ad607a412f4563d9abe324ff632b43b5be9428bcc8e213aebb32
+              tag: v1.11.0@sha256:0fc2e45e252c94adb64046e8f21a6635f860bdeceeff1a15283434a7b7f98c30
             # env:
             #   # LT_UPDATE_MODELS: "true"
             #   LT_LOAD_ONLY: "en,de"
