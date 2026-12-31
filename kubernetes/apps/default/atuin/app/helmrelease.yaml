@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/atuinsh/atuin
-              tag: 18.25.1@sha256:8049083e74727566e314ca5de07f4d9db6f7baf357035b3adb23cbe23bcc2926
+              tag: 18.30.1@sha256:cb1f6d50ff8f2be295f6668a5823d0e770d36e286277eaa6532fd8a6d3b349d7
             args: ["start"]
             env:
               TZ: Europe/Berlin
